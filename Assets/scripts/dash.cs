@@ -37,7 +37,11 @@ public class dash : MonoBehaviour
                 }
             }
         }
-            dashCoroutine = StartCoroutine(dashhitboxs());
+        if (Input.GetKeyDown(KeyCode.Q) && dashing == false)
+        {
+             dashCoroutine = StartCoroutine(dashhitboxs());
+        }
+           
             
              if (GetComponent<PlayerMovement>().isGrounded == false&&dashing == true)
            {

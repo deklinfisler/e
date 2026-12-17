@@ -30,16 +30,21 @@ public class crushthem : MonoBehaviour
 
         }
 
-        if (GetComponent<PlayerMovement>().isGrounded == true)
+         if (GetComponent<PlayerMovement>().isGrounded == true)
         {
             cancrush = true;
-        }
-        crushCoroutine = StartCoroutine(crushhitbox());
+        } 
 
-        if (cancrush == true)
-        {
-        if (Input.GetMouseButtonDown(1) && playerMovement.isGrounded == true)
-        {
+         if (Input.GetMouseButtonDown(1) && crushactive == false)
+         {
+            crushCoroutine = StartCoroutine(crushhitbox());
+         }
+        
+
+            if (cancrush == true)
+            {
+            if (Input.GetMouseButtonDown(1) && playerMovement.isGrounded == true)
+            {
             crushactive = true;
             StartCoroutine(crushhitbox());
             Debug.Log("crush ability activated");
@@ -59,7 +64,7 @@ public class crushthem : MonoBehaviour
              //crushing = false;
             
         
-        }
+            }
         }
     }
     //IEnumerator thecrushing()

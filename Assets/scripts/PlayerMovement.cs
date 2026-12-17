@@ -15,6 +15,8 @@ public class PlayerMovement : MonoBehaviour
     public bool walking;
     public bool running;
     public bool canjump = true;
+    public float jumpcooldown = 4f;
+    public TMPro.TMP_Text jumpcooldowntext;
     void Start()
     {
         movmentenabled = true; 
@@ -110,10 +112,18 @@ public class PlayerMovement : MonoBehaviour
 
             }
         }
+         IEnumerator jumptext()
+    {
+        for(float i = 0f; i < jumpcooldown; i += Time.deltaTime)
+        {
+            jumpcooldowntext.text = (jumpcooldown - i).ToString("F1");
+            yield return new WaitForEndOfFrame();
+        }
+    }
     IEnumerator canjumpcooldown()
     {
         canjump = false;
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(jumpcooldown);
         canjump = true;
     }
 }
