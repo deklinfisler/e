@@ -5986,7 +5986,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   acceleration: 50
-  topSpeed: 10
+  topSpeed: 15
   clamping: 1
   jumpForce: 10
   isGrounded: 0
@@ -6039,6 +6039,7 @@ MonoBehaviour:
   dashcooldowntime: 18
   hitwall: 5
   cooldownText: {fileID: 2140445664}
+  pycodash: 10
 --- !u!114 &1625610927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6085,8 +6086,6 @@ MonoBehaviour:
   pycomain: 20
   pycomainwindup: 1
   pycomaincool: 3
-  pycodash: 10
-  pycocrush: 40
   crushwindup: 4
   crushcooldown: 20
   nomercy: 10
@@ -6129,6 +6128,7 @@ MonoBehaviour:
   crushstrength: 10
   playerMovement: {fileID: 1625610924}
   crushcooldownText: {fileID: 0}
+  pycocrush: 40
 --- !u!82 &1625610930
 AudioSource:
   m_ObjectHideFlags: 0

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class hitbox : MonoBehaviour
 {
+    public crushthem crush;
     public float hitboxs = 5f;
     public bool Canattack= true;
     
@@ -26,6 +27,16 @@ public class hitbox : MonoBehaviour
         {
             health.currentHealth -= GetComponentInParent<damagemangeer>().pycomain;
             GetComponentInParent<damagemangeer>().StopCoroutine(GetComponentInParent<damagemangeer>().hitboxCoroutine);
+        }
+        else if (other.TryGetComponent(out testdumby _))
+        {
+            health.currentHealth -= GetComponentInParent<dash>().pycodash;
+            GetComponentInParent<dash>().StopCoroutine(GetComponentInParent<dash>().dashCoroutine);
+        }
+        else if (other.TryGetComponent(out testdumby _))
+        {
+            health.currentHealth -= GetComponentInParent<crushthem>().pycocrush;
+            GetComponentInParent<crushthem>().StopCoroutine(GetComponentInParent<crushthem>().crushCoroutine);
         }
         //FindFirstObjectByType<AudioSource>().Play(); 
     }

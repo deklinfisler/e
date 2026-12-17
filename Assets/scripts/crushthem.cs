@@ -14,6 +14,8 @@ public class crushthem : MonoBehaviour
     public PlayerMovement playerMovement;
     public TMPro.TMP_Text crushcooldownText;
     private float originalY;
+     public int pycocrush = 40;
+     public Coroutine crushCoroutine;
      void Awake()
     {
         originalY = transform.position.y;
@@ -32,7 +34,7 @@ public class crushthem : MonoBehaviour
         {
             cancrush = true;
         }
-      
+        crushCoroutine = StartCoroutine(crushhitbox());
 
         if (cancrush == true)
         {
@@ -99,7 +101,7 @@ public class crushthem : MonoBehaviour
           GetComponent<PlayerMovement>().movmentenabled = true;
           GetComponent<PlayerMovement>().canjump = true;
           //GetComponent<damagemangeer>().attacking = true;
-       }
+        }
          crushactive = false;
          StartCoroutine(crushtext());
          StartCoroutine(crushcooldown());

@@ -45,8 +45,8 @@ public class damagemangeer : MonoBehaviour
     public int pycomain = 20;
     public int pycomainwindup = 2;
     public int pycomaincool = 3;
-    public int pycodash = 10;
-    public int pycocrush = 40;
+   
+   
     public int crushwindup = 4;
     public int crushcooldown = 20;
     public int nomercy = 10;

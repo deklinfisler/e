@@ -10,7 +10,9 @@ public class dash : MonoBehaviour
     public float dashSpeed = 100f;
     public float dashcooldowntime = 18f;
     public float hitwall = 3f;
-    public TMPro.TMP_Text cooldownText;
+    public TMPro.TMP_Text cooldownText; 
+    public int pycodash = 10;
+    public Coroutine dashCoroutine;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,10 +37,12 @@ public class dash : MonoBehaviour
                 }
             }
         }
-        if (GetComponent<PlayerMovement>().isGrounded == false&&dashing == true)
-        {
+            dashCoroutine = StartCoroutine(dashhitboxs());
+            
+             if (GetComponent<PlayerMovement>().isGrounded == false&&dashing == true)
+           {
             GetComponent<PlayerMovement>().topSpeed = 1f;
-        }
+           }
         if (GetComponent<PlayerMovement>().isGrounded == true)
         {
             dashing = false;
