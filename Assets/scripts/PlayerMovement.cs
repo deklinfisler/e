@@ -63,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
                     rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
                     isGrounded = false;
                     StartCoroutine(canjumpcooldown());
+                    StartCoroutine(jumptext());
                 }
             }
             if (Input.GetKey(KeyCode.LeftShift) == true)
